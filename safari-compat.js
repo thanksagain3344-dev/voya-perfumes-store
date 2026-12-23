@@ -3,7 +3,9 @@ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
   const request=event.request;
   const url=new URL(request.url);
-  if(request.method!=='GET'||!url.pathname.endsWith('/Voya%20Perfumes%20home%20page.html'))return;
+  const ua=self.navigator.userAgent||'';
+  const appleSafari=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/(Chrome|Chromium)/.test(ua));
+  if(!appleSafari||request.method!=='GET'||!url.pathname.endsWith('/Voya%20Perfumes%20home%20page.html'))return;
   event.respondWith((async()=>{
     const response=await fetch(request);
     if(!response.ok)return response;
