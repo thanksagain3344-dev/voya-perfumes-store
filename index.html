@@ -1,5 +1,32 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=Voya%20Perfumes%20home%20page.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a09">
 <title>VOYA Perfumes</title>
+</head>
+<body>
 <p>Opening the VOYA Perfumes store… <a href="Voya%20Perfumes%20home%20page.html">Continue</a>.</p>
+<script>
+(async function(){
+  var target='Voya%20Perfumes%20home%20page.html';
+  try{
+    if('serviceWorker' in navigator){
+      await navigator.serviceWorker.register('./safari-compat.js',{scope:'./'});
+      await navigator.serviceWorker.ready;
+      if(!navigator.serviceWorker.controller){
+        await new Promise(function(resolve){
+          var finished=false;
+          var timer=setTimeout(done,5000);
+          function done(){if(finished)return;finished=true;clearTimeout(timer);resolve();}
+          navigator.serviceWorker.addEventListener('controllerchange',done,{once:true});
+        });
+      }
+    }
+  }catch(error){}
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
