@@ -1,5 +1,37 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=Voya%20Perfumes%20home%20page.html">
-<title>VOYA Perfumes</title>
-<p>Opening the VOYA Perfumes store… <a href="Voya%20Perfumes%20home%20page.html">Continue</a>.</p>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<title>VOYA — Luxury Eau de Parfum | Handcrafted in Egypt</title>
+<style>
+html,body{width:100%;height:100%;margin:0;background:#0b0a09;overflow:hidden}
+#store{display:block;width:100%;height:100%;height:100dvh;border:0;background:#0b0a09}
+</style>
+</head>
+<body>
+<iframe id="store" title="VOYA Perfumes online store" src="Voya%20Perfumes%20home%20page.html"></iframe>
+<script>
+(function(){
+  var frame=document.getElementById('store');
+  function patch(doc){
+    if(!doc||!doc.documentElement)return;
+    if(doc.querySelector('.reveal')&&!doc.getElementById('voya-visible-content-fallback')){
+      var style=doc.createElement('style');
+      style.id='voya-visible-content-fallback';
+      style.textContent='.reveal{opacity:1!important;visibility:visible!important;transform:none!important}.reveal:not(.visible){opacity:1!important;visibility:visible!important;transform:none!important}';
+      (doc.head||doc.documentElement).appendChild(style);
+    }
+    Array.prototype.forEach.call(doc.querySelectorAll('iframe'),function(child){
+      try{child.addEventListener('load',function(){try{patch(child.contentDocument)}catch(e){}});patch(child.contentDocument)}catch(e){}
+    });
+  }
+  function scan(){try{patch(frame.contentDocument)}catch(e){}}
+  frame.addEventListener('load',scan);
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+  setInterval(scan,750);
+})();
+</script>
+</body>
+</html>
